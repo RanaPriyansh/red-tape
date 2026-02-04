@@ -1,10 +1,12 @@
-from fastapi import APIRouter, Depends
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db_session
 from app.models.business import Business
-from app.schemas.business import BusinessCreate, BusinessRead
+from app.schemas.business import BusinessCreate, BusinessRead, BusinessUpdate
 
 router = APIRouter()
 
@@ -28,3 +30,33 @@ async def list_businesses(
 ):
     result = await session.execute(select(Business).limit(limit))
     return list(result.scalars().all())
+
+
+@router.get("/{business_id}", response_model=BusinessRead)
+async def get_business(
+    business_id: UUID,
+    session: AsyncSession = Depends(get_db_session),
+):
+    result = await session.execute(select(Business).where(Business.id == business_id))
+    business = result.scalar_one_or_none()
+    if not business:
+        raise HTTPException(status_code=404, detail="Business not found")
+    return business
+
+
+@router.patch("/{business_id}", response_model=BusinessRead)
+async def update_business(
+    business_id: UUID,
+    payload: BusinessUpdate,
+    session: AsyncSession = Depends(get_db_session),
+):
+    result = await session.execute(select(Business).where(Business.id == business_id))
+    business = result.scalar_one_or_none()
+    if not business:
+        raise HTTPException(status_code=404, detail="Business not found")
+    for key, value in payload.model_dump(exclude_unset=True).items():
+        setattr(business, key, value)
+    session.add(business)
+    await session.commit()
+    await session.refresh(business)
+    return business

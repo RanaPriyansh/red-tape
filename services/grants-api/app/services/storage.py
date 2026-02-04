@@ -41,3 +41,8 @@ class StorageClient:
         if settings.s3_public_base_url:
             url = f"{settings.s3_public_base_url.rstrip('/')}/{key}"
         return StoredObject(key=key, url=url)
+
+    def download_bytes(self, key: str) -> bytes:
+        response = self._client.get_object(Bucket=settings.s3_bucket, Key=key)
+        body = response["Body"].read()
+        return body

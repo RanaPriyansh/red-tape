@@ -1,0 +1,13 @@
+{
+  "grants": [
+    {
+      "name": "Canada SME Growth Grant",
+      "sponsor": "Innovation Canada",
+      "region": "Canada",
+      "status": "active",
+      "summary": "Seed sample: grants for SMEs investing in productivity tools",
+      "deadline": null,
+      "url": "https://example.com/grants/canada-sme-growth"
+    }
+  ]
+}

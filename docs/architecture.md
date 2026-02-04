@@ -13,6 +13,7 @@
 - `services/grants-api`
   - Stores businesses, documents, grants, eligibility rules, and applications
   - Orchestrates workflows by enqueueing tasks to the agent workers
+  - Handles lightweight document extraction for text/CSV in V1
 
 - `services/agents`
   - Research agent: grant ingestion + normalization

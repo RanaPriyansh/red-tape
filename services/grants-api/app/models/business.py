@@ -36,6 +36,8 @@ class Document(Base):
     size_bytes: Mapped[int] = mapped_column(Integer, default=0)
     extracted_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     extracted_json: Mapped[dict] = mapped_column(JSONB, default=dict)
+    extraction_status: Mapped[str] = mapped_column(String(32), default="pending")
+    extracted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
 
     business: Mapped[Business] = relationship(back_populates="documents")

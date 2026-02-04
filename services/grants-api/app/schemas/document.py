@@ -14,3 +14,11 @@ class DocumentRead(ORMBase):
     storage_key: str
     size_bytes: int
     uploaded_at: datetime | None = None
+    extraction_status: str | None = None
+    extracted_at: datetime | None = None
+
+
+class DocumentUpdate(BaseModel):
+    extracted_text: str | None = None
+    extracted_json: dict | None = None
+    extraction_status: str | None = None

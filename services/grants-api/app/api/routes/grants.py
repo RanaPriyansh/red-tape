@@ -1,4 +1,7 @@
+from typing import List
+
 from fastapi import APIRouter, Depends
+from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -28,3 +31,23 @@ async def list_grants(
 ):
     result = await session.execute(select(Grant).limit(limit))
     return list(result.scalars().all())
+
+
+class GrantBatch(BaseModel):
+    grants: List[GrantCreate]
+
+
+@router.post("/batch", response_model=list[GrantRead])
+async def create_grants_batch(
+    payload: GrantBatch,
+    session: AsyncSession = Depends(get_db_session),
+):
+    grants: list[Grant] = []
+    for item in payload.grants:
+        grant = Grant(**item.model_dump(exclude_unset=True))
+        session.add(grant)
+        grants.append(grant)
+    await session.commit()
+    for grant in grants:
+        await session.refresh(grant)
+    return grants
