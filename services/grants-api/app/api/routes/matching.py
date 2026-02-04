@@ -1,0 +1,18 @@
+from uuid import UUID
+
+from fastapi import APIRouter
+from pydantic import BaseModel
+
+from app.workflows.matching import match_business_to_grants
+
+router = APIRouter()
+
+
+class MatchRequest(BaseModel):
+    business_id: UUID
+
+
+@router.post("/run")
+async def run_matching(payload: MatchRequest):
+    matches = await match_business_to_grants(payload.business_id)
+    return {"business_id": payload.business_id, "matches": matches}
