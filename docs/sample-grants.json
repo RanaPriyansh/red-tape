@@ -1,0 +1,30 @@
+{
+  "grants": [
+    {
+      "name": "Canada SME Growth Grant",
+      "sponsor": "Innovation Canada",
+      "region": "Canada",
+      "status": "active",
+      "summary": "MVP sample: grants for SMEs investing in productivity tools",
+      "deadline": "2026-04-30",
+      "url": "https://example.com/grants/canada-sme-growth",
+      "requirements": {
+        "required_fields": ["revenue", "employee_count", "province"]
+      },
+      "rules": [
+        {
+          "rule_type": "hard",
+          "rule_json": { "field": "revenue", "op": "between", "min": 500000, "max": 50000000 }
+        },
+        {
+          "rule_type": "hard",
+          "rule_json": { "field": "employee_count", "op": "gte", "value": 5 }
+        },
+        {
+          "rule_type": "soft",
+          "rule_json": { "field": "province", "op": "in", "value": ["ON", "QC", "BC", "AB"] }
+        }
+      ]
+    }
+  ]
+}

@@ -19,9 +19,11 @@ class Grant(Base):
     deadline: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     url: Mapped[str | None] = mapped_column(Text, nullable=True)
     summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+    requirements_json: Mapped[dict] = mapped_column(JSONB, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
 
     rules: Mapped[list["EligibilityRule"]] = relationship(back_populates="grant", cascade="all, delete-orphan")
+    templates: Mapped[list["ApplicationTemplate"]] = relationship(back_populates="grant", cascade="all, delete-orphan")
 
 
 class EligibilityRule(Base):
@@ -48,3 +50,16 @@ class GrantMatch(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
 
     grant: Mapped[Grant] = relationship()
+
+
+class ApplicationTemplate(Base):
+    __tablename__ = "application_templates"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    grant_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("grants.id"))
+    name: Mapped[str] = mapped_column(String(128), default="default")
+    required_fields: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    template_json: Mapped[dict] = mapped_column(JSONB, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+
+    grant: Mapped[Grant] = relationship(back_populates="templates")

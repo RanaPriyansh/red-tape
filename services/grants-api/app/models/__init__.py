@@ -1,6 +1,6 @@
 from app.models.business import Business, Document
-from app.models.grants import Grant, EligibilityRule, GrantMatch
-from app.models.applications import Application, ApplicationDraft
+from app.models.grants import Grant, EligibilityRule, GrantMatch, ApplicationTemplate
+from app.models.applications import Application, ApplicationDraft, ApplicationAudit
 
 __all__ = [
     "Business",
@@ -8,6 +8,8 @@ __all__ = [
     "Grant",
     "EligibilityRule",
     "GrantMatch",
+    "ApplicationTemplate",
     "Application",
     "ApplicationDraft",
+    "ApplicationAudit",
 ]

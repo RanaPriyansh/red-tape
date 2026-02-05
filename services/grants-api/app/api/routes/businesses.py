@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.session import get_db_session
 from app.models.business import Business
 from app.schemas.business import BusinessCreate, BusinessRead, BusinessUpdate
+from app.workflows.profile import refresh_profile_from_documents
 
 router = APIRouter()
 
@@ -59,4 +60,15 @@ async def update_business(
     session.add(business)
     await session.commit()
     await session.refresh(business)
+    return business
+
+
+@router.post("/{business_id}/profile/refresh", response_model=BusinessRead)
+async def refresh_profile(
+    business_id: UUID,
+    session: AsyncSession = Depends(get_db_session),
+):
+    business = await refresh_profile_from_documents(session, business_id)
+    if not business:
+        raise HTTPException(status_code=404, detail="Business not found")
     return business

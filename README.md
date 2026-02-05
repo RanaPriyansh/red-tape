@@ -34,6 +34,15 @@ npm install
 npm run dev
 ```
 
+Set `apps/web/.env` if you need a custom API base URL.
+
+## MVP Flow
+
+See `docs/mvp-flow.md` for the end-to-end MVP API flow.
+Sample files:
+- `docs/sample-grants.json`
+- `docs/sample-template.json`
+
 ## Voice Agent
 
 The original voice agent lives under `services/voice-agent` and can be run independently.

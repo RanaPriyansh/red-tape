@@ -14,6 +14,7 @@ class GrantCreate(BaseModel):
     deadline: datetime | None = None
     url: str | None = None
     summary: str | None = None
+    requirements_json: dict | None = None
 
 
 class GrantRead(ORMBase):
@@ -25,3 +26,4 @@ class GrantRead(ORMBase):
     deadline: datetime | None = None
     url: str | None = None
     summary: str | None = None
+    requirements_json: dict | None = None

@@ -1,0 +1,16 @@
+{
+  "grant_id": "<grant-id>",
+  "name": "default",
+  "required_fields": ["revenue", "employee_count", "province"],
+  "template_json": {
+    "narrative_prompts": [
+      "Summarize the project impact in 2-3 sentences.",
+      "Describe how funds will be used."
+    ],
+    "attachments": [
+      "Incorporation documents",
+      "Financial statements",
+      "Payroll summary"
+    ]
+  }
+}

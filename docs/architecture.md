@@ -14,6 +14,7 @@
   - Stores businesses, documents, grants, eligibility rules, and applications
   - Orchestrates workflows by enqueueing tasks to the agent workers
   - Handles lightweight document extraction for text/CSV in V1
+  - Hosts application templates and audit reports
 
 - `services/agents`
   - Research agent: grant ingestion + normalization

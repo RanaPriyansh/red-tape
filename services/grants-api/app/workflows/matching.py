@@ -1,7 +1,7 @@
 from typing import Sequence
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import select, delete
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -29,6 +29,7 @@ async def match_business_to_grants(session: AsyncSession, business_id: UUID) -> 
         return []
 
     profile = business.profile_json or {}
+    await session.execute(delete(GrantMatch).where(GrantMatch.business_id == business.id))
     grants_result = await session.execute(select(Grant).options(selectinload(Grant.rules)))
     grants = list(grants_result.scalars().all())
 
@@ -45,6 +46,7 @@ async def match_business_to_grants(session: AsyncSession, business_id: UUID) -> 
         session.add(match)
         matches.append(
             {
+                "match_id": str(match.id),
                 "grant_id": str(grant.id),
                 "score": outcome.score,
                 "eligible": outcome.eligible,

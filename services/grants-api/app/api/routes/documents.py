@@ -24,6 +24,11 @@ async def upload_document(
     file: UploadFile = File(...),
     session: AsyncSession = Depends(get_db_session),
 ):
+    # Determine file size without reading into memory
+    file.file.seek(0, 2)
+    size_bytes = file.file.tell()
+    file.file.seek(0)
+
     stored = await asyncio.to_thread(
         storage_client.upload_fileobj,
         business_id,
@@ -37,7 +42,7 @@ async def upload_document(
         filename=file.filename,
         mime_type=file.content_type or "application/octet-stream",
         storage_key=stored.key,
-        size_bytes=0,
+        size_bytes=size_bytes,
     )
     session.add(document)
     await session.commit()
@@ -60,6 +65,18 @@ async def list_documents(
         query = query.where(Document.business_id == business_id)
     result = await session.execute(query.limit(100))
     return list(result.scalars().all())
+
+
+@router.get("/{document_id}", response_model=DocumentRead)
+async def get_document(
+    document_id: UUID,
+    session: AsyncSession = Depends(get_db_session),
+):
+    result = await session.execute(select(Document).where(Document.id == document_id))
+    document = result.scalar_one_or_none()
+    if not document:
+        raise HTTPException(status_code=404, detail="Document not found")
+    return document
 
 
 @router.post("/{document_id}/extract", response_model=DocumentRead)

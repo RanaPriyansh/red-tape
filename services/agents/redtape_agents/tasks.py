@@ -49,10 +49,18 @@ def match_business(business_id: str) -> dict:
 def draft_application(application_id: str) -> dict:
     """Placeholder: draft application fields and narratives."""
     logger.info("Drafting application %s", application_id)
-    return {"application_id": application_id, "status": "ok"}
+    with httpx.Client(timeout=60) as client:
+        response = client.post(f"{settings.grants_api_url}/applications/{application_id}/draft")
+        response.raise_for_status()
+        data = response.json()
+    return {"application_id": application_id, "status": "ok", "draft_id": data.get("draft_id")}
 
 
 def audit_application(application_id: str) -> dict:
     """Placeholder: verify evidence for application claims."""
     logger.info("Auditing application %s", application_id)
-    return {"application_id": application_id, "status": "ok"}
+    with httpx.Client(timeout=60) as client:
+        response = client.post(f"{settings.grants_api_url}/applications/{application_id}/audit")
+        response.raise_for_status()
+        data = response.json()
+    return {"application_id": application_id, "status": "ok", "audit_id": data.get("audit_id")}

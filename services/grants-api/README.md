@@ -15,6 +15,11 @@ cd services/grants-api
 # Install dependencies
 pip install -e ".[dev]"
 
+# Initialize database (choose one)
+PYTHONPATH=. python -m app.db.init_db
+# or with Alembic
+alembic upgrade head
+
 # Run API
 PYTHONPATH=. python -m uvicorn app.main:app --reload --port 8001
 ```
