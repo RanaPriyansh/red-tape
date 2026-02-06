@@ -18,7 +18,7 @@ def _document_payload(doc: Document) -> dict:
         "mime_type": doc.mime_type,
         "storage_key": doc.storage_key,
         "extraction_status": doc.extraction_status,
-        "extracted_at": doc.extracted_at,
+        "extracted_at": doc.extracted_at.isoformat() if doc.extracted_at else None,
     }
 
 

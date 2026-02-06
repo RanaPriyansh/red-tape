@@ -3,6 +3,7 @@ import io
 import json
 from dataclasses import dataclass
 from datetime import datetime
+from json import JSONDecodeError
 from typing import Any
 
 from app.models.grants import Grant, EligibilityRule
@@ -24,7 +25,10 @@ def import_grants_from_bytes(filename: str, data: bytes) -> list[dict[str, Any]]
 
 
 def _parse_json(data: bytes) -> list[dict[str, Any]]:
-    payload = json.loads(data.decode("utf-8"))
+    try:
+        payload = json.loads(data.decode("utf-8"))
+    except JSONDecodeError as exc:
+        raise ValueError("Invalid JSON payload") from exc
     if isinstance(payload, dict) and "grants" in payload:
         grants = payload["grants"]
     else:

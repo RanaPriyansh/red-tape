@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db_session
-from app.models.business import Document
+from app.models.business import Document, Business
 from app.schemas.document import DocumentRead, DocumentUpdate
 from app.services.queue import QueueClient
 from app.services.storage import StorageClient
@@ -20,10 +20,15 @@ queue_client = QueueClient()
 
 @router.post("/upload", response_model=DocumentRead)
 async def upload_document(
-    business_id: str = Form(...),
+    business_id: UUID = Form(...),
     file: UploadFile = File(...),
     session: AsyncSession = Depends(get_db_session),
 ):
+    business_result = await session.execute(select(Business).where(Business.id == business_id))
+    business = business_result.scalar_one_or_none()
+    if not business:
+        raise HTTPException(status_code=404, detail="Business not found")
+
     # Determine file size without reading into memory
     file.file.seek(0, 2)
     size_bytes = file.file.tell()
@@ -31,7 +36,7 @@ async def upload_document(
 
     stored = await asyncio.to_thread(
         storage_client.upload_fileobj,
-        business_id,
+        str(business_id),
         file.file,
         file.filename,
         file.content_type or "application/octet-stream",
