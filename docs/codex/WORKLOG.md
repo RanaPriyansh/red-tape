@@ -174,3 +174,18 @@ Risks / Assumptions:
 - Progress still depends on future infra-backed integration testing and clearer install strategy from monorepo root.
 Next:
 - Automate root setup flow and add first agents/web checks to reduce manual bootstrap and blind spots.
+
+2026-02-06 10:34 (local) — Finalize session commits and capture post-commit retro
+Did:
+- Committed the implementation in two reversible chunks and verified the branch is ready for review.
+Evidence:
+Commands: git commit -m 'codex: harden grants-api input handling and add regression tests'; git commit -m 'codex: add codex operations docs and logging helper'
+Key outputs: Created commits 1fd9534 and 464e59c on codex/compound-bootstrap
+Files touched: services/grants-api/* touched files, services/agents/pyproject.toml, services/grants-api/tests/*, docs/codex/*, scripts/codex_log.sh, CONTRIBUTING.md
+Git: codex/compound-bootstrap, 464e59c
+Decisions:
+- Split runtime behavior changes from process/documentation changes to keep rollback surface small.
+Risks / Assumptions:
+- Branch has not been pushed or integration-tested against live infra services.
+Next:
+- Push branch and run infra-backed end-to-end flow when credentials/services are available.
